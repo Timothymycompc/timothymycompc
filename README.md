@@ -2,17 +2,22 @@
 
 <p align="center">
 
-![Pull Shark](https://img.shields.io/badge/GitHub_achievement-Pull_Shark-dfc58a?style=flat-square&labelColor=0a0f19&logo=github&logoColor=dfc58a)
-![YOLO](https://img.shields.io/badge/GitHub_achievement-YOLO-cfab66?style=flat-square&labelColor=0a0f19&logo=github&logoColor=cfab66)
+<!-- badges:start -->
+![Fixes merged](https://img.shields.io/badge/upstream_fixes_from_my_reports-13_projects-10b981?style=flat-square&labelColor=0a0f19)
 ![Merged PRs](https://img.shields.io/badge/merged_PRs-4-10b981?style=flat-square&labelColor=0a0f19)
 ![Issues filed](https://img.shields.io/badge/issues_filed-132-f59e0b?style=flat-square&labelColor=0a0f19)
-![Fixes merged](https://img.shields.io/badge/upstream_fixes_from_my_reports-13_projects-10b981?style=flat-square&labelColor=0a0f19)
+![Pull Shark](https://img.shields.io/badge/GitHub_achievement-Pull_Shark-dfc58a?style=flat-square&labelColor=0a0f19&logo=github&logoColor=dfc58a)
+![YOLO](https://img.shields.io/badge/GitHub_achievement-YOLO-cfab66?style=flat-square&labelColor=0a0f19&logo=github&logoColor=cfab66)
 
 [![Solana Pulse on Glama](https://glama.ai/mcp/connectors/io.github.Timothymycompc/solana-pulse-gateway/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Timothymycompc/solana-pulse-gateway)
 [![mcptry](https://mcptry.com/badge/io.github.Timothymycompc/solana-pulse-gateway)](https://mcptry.com/servers/io.github.Timothymycompc/solana-pulse-gateway)
 [![GitHub Commits Badge](https://ghcommits.com/api/badge/Timothymycompc.svg)](https://ghcommits.com/u/Timothymycompc)
+<!-- badges:end -->
 
 </p>
+
+**Real fixes, merged in other teams' code.** My bug reports, found by reading real Solana mainnet data, got fixes merged in
+projects including elizaOS, rotki, Agent402, Chainflip and QuickNode. The live list is under [Latest bug reports and fixes](#latest-bug-reports-and-fixes).
 
 **Portfolio site: [timothymycompc.github.io](https://timothymycompc.github.io)**
 
@@ -59,7 +64,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 | Project | What it is | Highlights |
 |---|---|---|
 | **[Solana Pulse](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway)** | Safety gateway for AI agents: "is this transaction what I asked for? is this token a known trap?" Plain HTTP + MCP, paid per call with x402 (USDC). One-line installs: `npm install solana-pulse`, `pip install solana-pulse`, plus packages for Coinbase AgentKit, elizaOS and Solana Agent Kit | Ran live Oct–Nov 27 (~180k calls, mostly bots and directories) · offline during the rebuild · public benchmark 9/9 attack cases, 0 false alarms · 200/200 real transactions checked with exact fees · official MCP registry + 4 curated lists (all merged) |
-| **[Drain Check](https://drain-check-1021990235790.us-central1.run.app)** | Free "was my wallet drained?" website: paste a wallet, a transaction ID or a Solscan link and see the biggest move, where the money went, and which drain patterns were found (lookalike dust, sweeper wallets, someone else paying the fees) | First real outside users (3 lookups from links posted on X) · offline since Nov 27, now runs on my phone in Pulse Phone · built Nov 10–11 on Solana Pulse data, every fact sourced or marked unknown · fixed after a real case where an 83.9 SOL send was hidden behind dust spam · from a transaction ID it asks which wallet is yours, then traces it |
+| **[Drain Check](https://drain-check-1021990235790.us-central1.run.app)** | Free "was my wallet drained?" website: paste a wallet, a transaction ID or a Solscan link and see the biggest move, where the money went, and which drain patterns were found (lookalike dust, sweeper wallets, someone else paying the fees) | offline since Nov 27, now runs on my phone in Pulse Phone · built Nov 10–11 on Solana Pulse data, every fact sourced or marked unknown · fixed after a real case where an 83.9 SOL send was hidden behind dust spam · from a transaction ID it asks which wallet is yours, then traces it |
 | **[Rug Check](https://rug-check-1021990235790.us-central1.run.app)** | Free "is this token a rug pull?" website, sister site to Drain Check on the same deploy: known rug traps plus who traded it from launch (insider check) | Offline since Nov 27, now runs on my phone in Pulse Phone · paste a token or a Solscan link · verdict first, insider check loads after |
 | **Pulse Phone** (private) | Drain and rug checks that run on my phone: no cloud, no subscriptions, no AI needed. The same code runs by hand (menu, terminal) or by an AI (MCP), with the same report | Tested against recorded real cases (3 drain traces, 9 rug cases) · every report says what it read, where it stopped and what's unknown · each job in its own folder with its own data |
 | **Version 1 transaction investigation** | Found that ~35–44% of Solana swaps had moved to a transaction format many apps couldn't read | Measured it, fixed my own API the same night, filed 45 reports; **fixes merged in 10 projects** (incl. elizaOS, rotki, Agent402, Chainflip, QuickNode), plus 3 fix PRs of my own. Nov 11: tested on mainnet that `@solana/web3.js` below 1.99.0 can't read version 1 even with the right setting, posted corrections on my own reports, and restarted the reports from a daily cloud job (10 a day, each checked against the repo's live code); paused Nov 12 to focus on direct offers to teams that sign API-built transactions |
@@ -104,8 +109,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 ## What the first three months taught me
 - **Building is the easy part; real users are the hard part.** ~180k calls to Pulse, no confirmed paying customer, **$0 revenue**
   (the $1.11 all-time total was my own test payments). 80 free-month offers to agent teams got 0 callers.
-- **One focused tool beat the whole platform.** The only strangers who used my work came through Drain Check, from a link posted
-  where someone had just been robbed.
+- **One focused tool beat the whole platform.** A plain page that answers one question did more than a gateway with 19 tools.
 - **Scope first.** I built without clear scope, so bots, safety checks and data ended up tangled across one project. The rebuild
   gives every job its own project, its own data and its own tests.
 - **One account shouldn't be one switch.** Hosting, database, secrets and billing all on one cloud account went dark together.
@@ -155,7 +159,7 @@ this **every day (33 of 33), about 7 hours a day.**
 - **Getting real users.** Pulse has handled 180k+ calls, but those were directories, monitors and tests, not customers.
   Distribution is the skill I'm learning now. Nov 11–19 I offered about 80 agent teams a free month of pre-sign
   checks, each pointing at the exact line where their agent signs without checking. None started calling Pulse (two
-  copied the fix instead), so I stopped. The focus now is Drain Check, the one tool strangers have actually used.
+  copied the fix instead), so I stopped.
 - **Finishing before starting.** A few bots are built but not yet deployed, so I'm working to one project at a time.
 
 ## Tools I use
