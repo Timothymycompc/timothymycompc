@@ -21,8 +21,14 @@ in my off-work hours and mostly from a phone, I've shipped a production API on G
 ecosystem-wide bug investigation that got fixes merged in other teams' code, and a public, fully reproducible trading
 research project.
 
+> **Status, Nov 29:** on Nov 27 a Google Cloud billing problem switched off every hosted service at once (Solana Pulse,
+> Base Pulse, Drain Check, Rug Check and more). The code is safe and public, and no funds were affected. I'm leaving Google Cloud
+> and rebuilding each tool as its own small project with a clear scope that runs locally first. Meanwhile, drain and rug checks
+> run on my phone with no cloud. ([full update](https://github.com/Timothymycompc/dev-log/blob/master/updates/2026-11-28-pulse-offline.md))
+
 ## Install Solana Pulse
-Check a Solana transaction before your agent signs it. 25 free calls a day per tool, no key needed.
+Check a Solana transaction before your agent signs it. **The hosted gateway is offline during the rebuild (since Nov 27)**:
+the packages still install, but their calls fail until it's back.
 
 [![npm](https://img.shields.io/npm/v/solana-pulse?label=npm%20solana-pulse&style=flat-square&labelColor=0a0f19&color=dfc58a&logo=npm)](https://www.npmjs.com/package/solana-pulse)
 [![PyPI](https://img.shields.io/pypi/v/solana-pulse?label=pypi%20solana-pulse&style=flat-square&labelColor=0a0f19&color=dfc58a&logo=pypi&logoColor=dfc58a)](https://pypi.org/project/solana-pulse/)
@@ -37,7 +43,7 @@ Check a Solana transaction before your agent signs it. 25 free calls a day per t
 | Coinbase AgentKit | `npm install agentkit-solana-pulse` |
 | elizaOS | `npm install elizaos-plugin-solana-pulse` |
 | Solana Agent Kit (SendAI) | `npm install solana-agent-kit-plugin-pulse` |
-| Any MCP client (Claude, Cursor…) | `https://solana-pulse-gateway-1021990235790.us-central1.run.app/mcp` |
+| Any MCP client (Claude, Cursor…) | offline during the rebuild; the new URL goes here when it's back |
 
 ```js
 import { checkBeforeSign } from "solana-pulse";
@@ -52,15 +58,16 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 ## Featured work
 | Project | What it is | Highlights |
 |---|---|---|
-| **[Solana Pulse](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway)** | Safety gateway for AI agents: "is this transaction what I asked for? is this token a known trap?" Plain HTTP + MCP, paid per call with x402 (USDC). One-line installs: `npm install solana-pulse`, `pip install solana-pulse`, plus packages for Coinbase AgentKit, elizaOS and Solana Agent Kit | Live on Cloud Run · public benchmark 9/9 attack cases, 0 false alarms · 200/200 real transactions checked with exact fees · official MCP registry + 4 curated lists (all merged) |
-| **[Drain Check](https://drain-check-1021990235790.us-central1.run.app)** | Free "was my wallet drained?" website: paste a wallet, a transaction ID or a Solscan link and see the biggest move, where the money went, and which drain patterns were found (lookalike dust, sweeper wallets, someone else paying the fees) | Built Nov 10–11 on Solana Pulse data, every fact sourced or marked unknown · fixed after a real case where an 83.9 SOL send was hidden behind dust spam · from a transaction ID it asks which wallet is yours, then traces it |
-| **[Rug Check](https://rug-check-1021990235790.us-central1.run.app)** | Free "is this token a rug pull?" website, sister site to Drain Check on the same deploy: known rug traps plus who traded it from launch (insider check) | Paste a token or a Solscan link · verdict first, insider check loads after |
-| **Version 1 transaction investigation** | Found that ~35–44% of Solana swaps had moved to a transaction format many apps couldn't read | Measured it, fixed my own API the same night, filed 45 reports; **fixes merged in 9 projects** (incl. elizaOS, rotki, Agent402, Chainflip, QuickNode), plus 3 fix PRs of my own. Nov 11: tested on mainnet that `@solana/web3.js` below 1.99.0 can't read version 1 even with the right setting, posted corrections on my own reports, and restarted the reports from a daily cloud job (10 a day, each checked against the repo's live code); paused Nov 12 to focus on direct offers to teams that sign API-built transactions |
-| **[Base Pulse](https://github.com/Timothymycompc/base-pulse)** | The same safety layer for agents paying on Base (EVM): recipient checks, approvals, sanctions list, x402 checks | Live since Oct 14 |
+| **[Solana Pulse](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway)** | Safety gateway for AI agents: "is this transaction what I asked for? is this token a known trap?" Plain HTTP + MCP, paid per call with x402 (USDC). One-line installs: `npm install solana-pulse`, `pip install solana-pulse`, plus packages for Coinbase AgentKit, elizaOS and Solana Agent Kit | Ran live Oct–Nov 27 (~180k calls, mostly bots and directories) · offline during the rebuild · public benchmark 9/9 attack cases, 0 false alarms · 200/200 real transactions checked with exact fees · official MCP registry + 4 curated lists (all merged) |
+| **[Drain Check](https://drain-check-1021990235790.us-central1.run.app)** | Free "was my wallet drained?" website: paste a wallet, a transaction ID or a Solscan link and see the biggest move, where the money went, and which drain patterns were found (lookalike dust, sweeper wallets, someone else paying the fees) | First real outside users (3 lookups from links posted on X) · offline since Nov 27, now runs on my phone in Pulse Phone · built Nov 10–11 on Solana Pulse data, every fact sourced or marked unknown · fixed after a real case where an 83.9 SOL send was hidden behind dust spam · from a transaction ID it asks which wallet is yours, then traces it |
+| **[Rug Check](https://rug-check-1021990235790.us-central1.run.app)** | Free "is this token a rug pull?" website, sister site to Drain Check on the same deploy: known rug traps plus who traded it from launch (insider check) | Offline since Nov 27, now runs on my phone in Pulse Phone · paste a token or a Solscan link · verdict first, insider check loads after |
+| **Pulse Phone** (private) | Drain and rug checks that run on my phone: no cloud, no subscriptions, no AI needed. The same code runs by hand (menu, terminal) or by an AI (MCP), with the same report | Tested against recorded real cases (3 drain traces, 9 rug cases) · every report says what it read, where it stopped and what's unknown · each job in its own folder with its own data |
+| **Version 1 transaction investigation** | Found that ~35–44% of Solana swaps had moved to a transaction format many apps couldn't read | Measured it, fixed my own API the same night, filed 45 reports; **fixes merged in 10 projects** (incl. elizaOS, rotki, Agent402, Chainflip, QuickNode), plus 3 fix PRs of my own. Nov 11: tested on mainnet that `@solana/web3.js` below 1.99.0 can't read version 1 even with the right setting, posted corrections on my own reports, and restarted the reports from a daily cloud job (10 a day, each checked against the repo's live code); paused Nov 12 to focus on direct offers to teams that sign API-built transactions |
+| **[Base Pulse](https://github.com/Timothymycompc/base-pulse)** | The same safety layer for agents paying on Base (EVM): recipient checks, approvals, sanctions list, x402 checks | Ran live Oct 14 – Nov 27 · offline during the rebuild |
 | **[CashOut Check](https://github.com/Timothymycompc/cashout-check)** | Paste an online casino, play-to-earn app or deposit wallet, get a plain scam-risk answer with sources | Built from real scam investigations; tests use recorded real cases |
-| **[Pulse Safety Desk](https://github.com/Timothymycompc/pulse-safety-desk)** | Entry for Cognizant's Open Agentic Web Challenge: an agent desk that checks wallets, tokens and transactions with Solana Pulse before anything is signed | Live, public repo, live tests pass |
+| **[Pulse Safety Desk](https://github.com/Timothymycompc/pulse-safety-desk)** | Entry for Cognizant's Open Agentic Web Challenge: an agent desk that checks wallets, tokens and transactions with Solana Pulse before anything is signed | Public repo, live tests passed · its hosted desk relies on Pulse, so it's offline until Pulse is back |
 | **Security lab (learning)** | Kali NetHunter on an unrooted phone, driven by Claude Code; deliberately broken practice APIs (IDOR, price tampering, no rate limit) attacked and then fixed | Own targets and legal labs only; next: web/API bug bounties inside each program's written scope |
-| **Telegram bots** | Public Solana Pulse checker | Live |
+| **Telegram bots** | Public Solana Pulse checker | Offline with Pulse since Nov 27 |
 | **[Trading Review](https://github.com/Timothymycompc/trading-review)** | Honest backtests of memecoin bots, stock rules and forex systems — all code and raw data public | Locked test years, hidden data, tests committed before they ran; reports what *failed* |
 | **[Dev Log](https://github.com/Timothymycompc/dev-log)** | The full story: what I built, what broke, how I fixed it, what I learned | Timeline, lessons, security practices |
 
@@ -94,6 +101,19 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <sub>Updated automatically from GitHub: 132 issues filed, 12 projects fixed a bug I reported, 4 merged PRs.</sub>
 <!-- latest:end -->
 
+## What the first three months taught me
+- **Building is the easy part; real users are the hard part.** ~180k calls to Pulse, no confirmed paying customer, **$0 revenue**
+  (the $1.11 all-time total was my own test payments). 80 free-month offers to agent teams got 0 callers.
+- **One focused tool beat the whole platform.** The only strangers who used my work came through Drain Check, from a link posted
+  where someone had just been robbed.
+- **Scope first.** I built without clear scope, so bots, safety checks and data ended up tangled across one project. The rebuild
+  gives every job its own project, its own data and its own tests.
+- **One account shouldn't be one switch.** Hosting, database, secrets and billing all on one cloud account went dark together.
+- **Honest bug reports pay off.** The version 1 reports got fixes into 10 other projects, and on Nov 28 a wallet app team made
+  my first bounty offer, for a pre-sign security report.
+
+([full story in the dev log](https://github.com/Timothymycompc/dev-log))
+
 ## Time invested
 **≈ 256 hours from Aug 30 to Nov 11, 2026**, about six and a half full work weeks, all in off-work hours. Since Oct 10 I've worked on
 this **every day (33 of 33), about 7 hours a day.**
@@ -113,7 +133,7 @@ this **every day (33 of 33), about 7 hours a day.**
 | Rug Check + Drain Check, Money Scan, Clip Drop | ~3 |
 | **Total** | **≈ 256** (rows add to ~289 because some sessions overlap) |
 
-<sub>Estimated from git commit sessions and AI-session history ([method + script](https://github.com/Timothymycompc/dev-log#time-spent-estimated)). Per-project rows overlap slightly where sessions ran in parallel.</sub>
+<sub>Counted through Nov 11; not updated since. Estimated from git commit sessions and AI-session history ([method + script](https://github.com/Timothymycompc/dev-log#time-spent-estimated)). Per-project rows overlap slightly where sessions ran in parallel.</sub>
 
 ## Strengths
 - **I ship complete systems.** API, database, payments, scheduled jobs, alerts, deploys with one-command rollback — on
@@ -131,15 +151,16 @@ this **every day (33 of 33), about 7 hours a day.**
 ## Still working on
 - **Writing code without AI help.** I direct and review AI-written code well; my hand-coding fundamentals are what I'm
   building up next.
+- **The rebuild.** Moving every project off Google Cloud, one at a time, each tested before it goes live. Pulse goes first.
 - **Getting real users.** Pulse has handled 180k+ calls, but those were directories, monitors and tests, not customers.
   Distribution is the skill I'm learning now. Nov 11–19 I offered about 80 agent teams a free month of pre-sign
   checks, each pointing at the exact line where their agent signs without checking. None started calling Pulse (two
-  copied the fix instead), so I stopped and I'm rethinking how to reach users.
+  copied the fix instead), so I stopped. The focus now is Drain Check, the one tool strangers have actually used.
 - **Finishing before starting.** A few bots are built but not yet deployed, so I'm working to one project at a time.
 
 ## Tools I use
 `TypeScript` `Node.js / Express` `Python` `PostgreSQL` `Google Cloud Run · Cloud SQL · Scheduler · Secret Manager · Cloud Build · Storage`
 `Solana (web3.js, kit, Jupiter, Helius)` `Base / EVM` `MCP` `x402 payments` `Telegram Bot API` `GitHub Actions (OIDC publishing)`
-`Claude Code` `Gemini / Antigravity`
+`Termux (Debian on Android)` `Claude Code` `Gemini / Antigravity`
 
 <sub>Every number on this page comes from real data and the linked repos. Nothing here is financial advice.</sub>
