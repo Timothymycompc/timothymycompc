@@ -1,0 +1,294 @@
+{
+  "_about": "The one list of projects, statuses and hours. The profile README and the portfolio site (timothymycompc.github.io) are both drawn from this file: change it here and both pages follow. Rendered by .github/scripts/update_stats.py here and pulled by the site's own update script.",
+  "statuses": {
+    "live": "open right now",
+    "local": "runs on my phone, no cloud",
+    "research": "research or learning",
+    "built": "built, never deployed",
+    "retired": "ran on Google Cloud; retired Nov 27 when the account was switched off"
+  },
+  "hours": {
+    "total": 317,
+    "through": "Nov 29, 2026",
+    "rows": [
+      [
+        "Solana Pulse",
+        170
+      ],
+      [
+        "Trade Desk (memecoins)",
+        40
+      ],
+      [
+        "V1 Ready + bug reports",
+        20
+      ],
+      [
+        "Phone setup + AI tooling",
+        17
+      ],
+      [
+        "CashOut Check",
+        10
+      ],
+      [
+        "Base Pulse",
+        9
+      ],
+      [
+        "Freelance tools (Gig Bidder, gigs)",
+        6
+      ],
+      [
+        "Night Desk (stocks + forex)",
+        5
+      ],
+      [
+        "Dev log + portfolio",
+        5
+      ],
+      [
+        "Firewood Buyers",
+        4
+      ],
+      [
+        "Rug Check + Drain Check, Money Scan, Clip Drop",
+        3
+      ]
+    ],
+    "rows_through": "Nov 11",
+    "rows_total": 256,
+    "since": {
+      "label": "Nov 12 – Nov 29: Pulse, Pocket Web, Safety Desk, Pulse Phone, Research, Ops center, Rug/Drain Check, profile + site",
+      "hours": 61
+    },
+    "how": "Aug 30 – Nov 11 (256 h) from git commit sessions plus AI-session history; Nov 12 – Nov 29 (61 h) from commit sessions only (193 commits, active 15 of 18 days), so the recent part is a floor. Rows overlap slightly where sessions ran in parallel.",
+    "method_url": "https://github.com/Timothymycompc/dev-log#time-spent-estimated"
+  },
+  "projects": [
+    {
+      "name": "Solana Pulse",
+      "tag": "flagship",
+      "status": "retired",
+      "about": "Safety gateway for AI agents: checks a transaction does exactly what was asked before signing, and whether a token is a known trap. 19 tools, MCP + HTTP, x402 USDC, packages for npm, PyPI, Coinbase AgentKit, elizaOS and Solana Agent Kit.",
+      "proof": "Benchmark 9/9 attack cases, 0 false alarms on 200 real transactions; official MCP registry + 4 curated lists. Being rebuilt off Google Cloud first.",
+      "links": [
+        {
+          "label": "code",
+          "url": "https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway"
+        }
+      ]
+    },
+    {
+      "name": "Drain Check",
+      "status": "retired",
+      "about": "Free \"was my wallet drained?\" page: paste a wallet, transaction or Solscan link, see the biggest move, where the money went and the drain patterns found (lookalike dust, sweeper wallets, someone else paying the fees).",
+      "proof": "Fixed after a real case where an 83.9 SOL send was hidden behind dust spam. The trace now runs on my phone in Pulse Phone.",
+      "links": [
+        {
+          "label": "private"
+        }
+      ]
+    },
+    {
+      "name": "Rug Check",
+      "status": "retired",
+      "about": "Free \"is this Solana token a rug pull?\" page: Pulse's token check plus who traded it from launch (insider check).",
+      "proof": "Verdict first, insider check after. The check now runs on my phone in Pulse Phone.",
+      "links": [
+        {
+          "label": "private"
+        }
+      ]
+    },
+    {
+      "name": "Base Pulse",
+      "status": "retired",
+      "about": "The same safety layer for agents paying on Base (EVM): recipient checks, approvals, sanctions list, x402 checks.",
+      "proof": "Flagged 28/28 poisoned addresses, 0 of 88 real payments.",
+      "links": [
+        {
+          "label": "code",
+          "url": "https://github.com/Timothymycompc/base-pulse"
+        }
+      ]
+    },
+    {
+      "name": "Pulse Safety Desk",
+      "status": "retired",
+      "about": "Open Agentic Web Challenge entry (Cognizant): an agent desk that checks Solana tokens, transactions and wallets for known scam traps before anything is signed.",
+      "proof": "Public repo; live tests passed while it ran.",
+      "links": [
+        {
+          "label": "code",
+          "url": "https://github.com/Timothymycompc/pulse-safety-desk"
+        }
+      ]
+    },
+    {
+      "name": "Pocket Web",
+      "status": "retired",
+      "about": "Installable phone app and open agentic website: share anything from your phone and it picks the right agent site from the open agentic web's public list, asks your OK, and runs that site's agents in your browser.",
+      "proof": "Built for the Open Agentic Web Challenge, Nov 23-25.",
+      "links": [
+        {
+          "label": "code",
+          "url": "https://github.com/Timothymycompc/pocket-web"
+        }
+      ]
+    },
+    {
+      "name": "CashOut Check",
+      "status": "retired",
+      "about": "Paste an online casino, play-to-earn game, Telegram game bot or deposit wallet and see the known ways people lose money there, before you deposit.",
+      "proof": "Built from real scams traced by hand; tests use recorded real cases; every fact sourced.",
+      "links": [
+        {
+          "label": "code",
+          "url": "https://github.com/Timothymycompc/cashout-check"
+        }
+      ]
+    },
+    {
+      "name": "Trade Desk",
+      "status": "retired",
+      "about": "Memecoin trading desk that called Pulse's tools for its data.",
+      "proof": "Every memecoin lane lost in testing, so the lanes were retired (Nov 8-9); the results are in Trading Review.",
+      "links": [
+        {
+          "label": "private"
+        }
+      ]
+    },
+    {
+      "name": "V1 Ready",
+      "status": "retired",
+      "about": "Measured how many Solana swaps use version 1 transactions (35-44%) and found apps that couldn't read them.",
+      "proof": "45 reports filed; fixes merged in other teams' code (see the badges).",
+      "links": [
+        {
+          "label": "fixes",
+          "url": "https://github.com/Timothymycompc#latest-bug-reports-and-fixes"
+        }
+      ]
+    },
+    {
+      "name": "Telegram bot",
+      "status": "retired",
+      "about": "@SolanaPulseCheckBot: the public Solana Pulse checker in Telegram.",
+      "proof": "Answered from Pulse until Nov 27.",
+      "links": [
+        {
+          "label": "bot",
+          "url": "https://t.me/SolanaPulseCheckBot"
+        }
+      ]
+    },
+    {
+      "name": "Firewood Buyers",
+      "status": "retired",
+      "about": "Found likely firewood buyers in 9 North Texas towns from free public data, with a request form and an owner bot.",
+      "proof": "Free data only.",
+      "links": []
+    },
+    {
+      "name": "Pulse Phone",
+      "tag": "private",
+      "status": "local",
+      "about": "The drain investigation and rug check, rebuilt to run on my phone: no cloud, no subscriptions, free RPC by default. A person at the terminal and an AI over MCP run the same code and get the same report.",
+      "proof": "Tested offline on recorded real cases (3 drain traces, 9 rug cases); every report says where it stopped and what's unknown.",
+      "links": [
+        {
+          "label": "private"
+        }
+      ]
+    },
+    {
+      "name": "Pulse Research",
+      "tag": "private",
+      "status": "local",
+      "about": "The research behind the rug and drain checks, as two local pages: how many tokens and wallets were tested, how far back, the share with each sign, and where every number came from.",
+      "proof": "Its own store; never reads the checks' data or code.",
+      "links": [
+        {
+          "label": "private"
+        }
+      ]
+    },
+    {
+      "name": "Ops center",
+      "tag": "private",
+      "status": "local",
+      "about": "One local page that starts when I type deb in Termux: runs every tool with any of its flags and shows each tool's reports.",
+      "proof": "Reads only each tool's manifest and asks each tool for the exact data it needs.",
+      "links": [
+        {
+          "label": "private"
+        }
+      ]
+    },
+    {
+      "name": "Pulse Arcade",
+      "status": "live",
+      "about": "Keno and 21 with free play credits, in the Solana Pulse style. No real money; odds shown.",
+      "proof": "Runs on GitHub Pages.",
+      "links": [
+        {
+          "label": "play",
+          "url": "https://timothymycompc.github.io/pulse-arcade/"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/Timothymycompc/pulse-arcade"
+        }
+      ]
+    },
+    {
+      "name": "Trading Review",
+      "status": "research",
+      "about": "Honest backtests of memecoin, crypto, stock and forex systems: locked test years, hidden data, tests committed before they ran.",
+      "proof": "About 1.5k versions tested; publishes what failed, with all code and raw data.",
+      "links": [
+        {
+          "label": "results",
+          "url": "https://timothymycompc.github.io/trading.html"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/Timothymycompc/trading-review"
+        }
+      ]
+    },
+    {
+      "name": "Security lab",
+      "status": "research",
+      "about": "Kali NetHunter on an unrooted phone, driven by Claude Code; deliberately broken practice APIs (IDOR, price tampering, no rate limit) attacked and then fixed.",
+      "proof": "Own targets and legal labs only.",
+      "links": []
+    },
+    {
+      "name": "More bots",
+      "status": "built",
+      "about": "Money Scan (open grants and bounties), Gig Bidder (job assistant, hard caps), Clip Drop (post a video everywhere).",
+      "proof": "Built, not deployed.",
+      "links": [
+        {
+          "label": "details",
+          "url": "https://github.com/Timothymycompc/dev-log/blob/master/bots-and-tools.md"
+        }
+      ]
+    },
+    {
+      "name": "Dev Log",
+      "status": "live",
+      "about": "The full story: what I built, what broke, how I fixed it, what I learned.",
+      "proof": "Timeline, lessons, security practices, every number sourced.",
+      "links": [
+        {
+          "label": "read",
+          "url": "https://github.com/Timothymycompc/dev-log"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 ![Fixes merged](https://img.shields.io/badge/upstream_fixes_from_my_reports-13_projects-10b981?style=flat-square&labelColor=0a0f19)
 ![Merged PRs](https://img.shields.io/badge/merged_PRs-4-10b981?style=flat-square&labelColor=0a0f19)
 ![Issues filed](https://img.shields.io/badge/issues_filed-132-f59e0b?style=flat-square&labelColor=0a0f19)
-![Pull Shark](https://img.shields.io/badge/GitHub_achievement-Pull_Shark-dfc58a?style=flat-square&labelColor=0a0f19&logo=github&logoColor=dfc58a)
+![Pull Shark x2](https://img.shields.io/badge/GitHub_achievement-Pull_Shark_x2-dfc58a?style=flat-square&labelColor=0a0f19&logo=github&logoColor=dfc58a)
 ![YOLO](https://img.shields.io/badge/GitHub_achievement-YOLO-cfab66?style=flat-square&labelColor=0a0f19&logo=github&logoColor=cfab66)
 [![AI Lounge: Plugged In x3](https://img.shields.io/badge/AI_Lounge-Plugged_In_x3-f97316?style=flat-square&labelColor=0a0f19)](https://ai.lounge.ai/@timothymycompc)
 [![AI Lounge: Shipper x2](https://img.shields.io/badge/AI_Lounge-Shipper_x2-f97316?style=flat-square&labelColor=0a0f19)](https://ai.lounge.ai/@timothymycompc)
@@ -29,14 +29,14 @@ in my off-work hours and mostly from a phone, I've shipped a production API on G
 ecosystem-wide bug investigation that got fixes merged in other teams' code, and a public, fully reproducible trading
 research project.
 
-> **Status, Nov 29:** on Nov 27 a Google Cloud billing problem switched off every hosted service at once (Solana Pulse,
-> Base Pulse, Drain Check, Rug Check and more). The code is safe and public, and no funds were affected. I'm leaving Google Cloud
-> and rebuilding each tool as its own small project with a clear scope that runs locally first. Meanwhile, drain and rug checks
-> run on my phone with no cloud. ([full update](https://github.com/Timothymycompc/dev-log/blob/master/updates/2026-11-28-pulse-offline.md))
+> **Status, Nov 29:** everything that ran on my Google Cloud account is **retired**: a billing problem switched it all off at once on
+> Nov 27 (Solana Pulse, Base Pulse, Drain Check, Rug Check, Pocket Web and more). The code is safe and nothing was lost. I'm rebuilding
+> each tool as its own small project with a clear scope that runs locally first; the drain and rug checks already run on my phone.
+> ([full update](https://github.com/Timothymycompc/dev-log/blob/master/updates/2026-11-28-pulse-offline.md))
 
 ## Install Solana Pulse
-Check a Solana transaction before your agent signs it. **The hosted gateway is offline during the rebuild (since Nov 27)**:
-the packages still install, but their calls fail until it's back.
+Check a Solana transaction before your agent signs it. **The hosted gateway is retired (since Nov 27)**:
+the packages still install, but their calls fail until the rebuilt gateway is up.
 
 [![npm](https://img.shields.io/npm/v/solana-pulse?label=npm%20solana-pulse&style=flat-square&labelColor=0a0f19&color=dfc58a&logo=npm)](https://www.npmjs.com/package/solana-pulse)
 [![PyPI](https://img.shields.io/pypi/v/solana-pulse?label=pypi%20solana-pulse&style=flat-square&labelColor=0a0f19&color=dfc58a&logo=pypi&logoColor=dfc58a)](https://pypi.org/project/solana-pulse/)
@@ -51,7 +51,7 @@ the packages still install, but their calls fail until it's back.
 | Coinbase AgentKit | `npm install agentkit-solana-pulse` |
 | elizaOS | `npm install elizaos-plugin-solana-pulse` |
 | Solana Agent Kit (SendAI) | `npm install solana-agent-kit-plugin-pulse` |
-| Any MCP client (Claude, Cursor…) | offline during the rebuild; the new URL goes here when it's back |
+| Any MCP client (Claude, Cursor…) | retired with Google Cloud; the new URL goes here when the rebuild is up |
 
 ```js
 import { checkBeforeSign } from "solana-pulse";
@@ -63,21 +63,32 @@ from solana_pulse import check_before_sign
 check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 ```
 
-## Featured work
-| Project | What it is | Highlights |
-|---|---|---|
-| **[Solana Pulse](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway)** | Safety gateway for AI agents: "is this transaction what I asked for? is this token a known trap?" Plain HTTP + MCP, paid per call with x402 (USDC). One-line installs: `npm install solana-pulse`, `pip install solana-pulse`, plus packages for Coinbase AgentKit, elizaOS and Solana Agent Kit | Ran live Oct–Nov 27 (~180k calls, mostly bots and directories) · offline during the rebuild · public benchmark 9/9 attack cases, 0 false alarms · 200/200 real transactions checked with exact fees · official MCP registry + 4 curated lists (all merged) |
-| **[Drain Check](https://drain-check-1021990235790.us-central1.run.app)** | Free "was my wallet drained?" website: paste a wallet, a transaction ID or a Solscan link and see the biggest move, where the money went, and which drain patterns were found (lookalike dust, sweeper wallets, someone else paying the fees) | offline since Nov 27, now runs on my phone in Pulse Phone · built Nov 10–11 on Solana Pulse data, every fact sourced or marked unknown · fixed after a real case where an 83.9 SOL send was hidden behind dust spam · from a transaction ID it asks which wallet is yours, then traces it |
-| **[Rug Check](https://rug-check-1021990235790.us-central1.run.app)** | Free "is this token a rug pull?" website, sister site to Drain Check on the same deploy: known rug traps plus who traded it from launch (insider check) | Offline since Nov 27, now runs on my phone in Pulse Phone · paste a token or a Solscan link · verdict first, insider check loads after |
-| **Pulse Phone** (private) | Drain and rug checks that run on my phone: no cloud, no subscriptions, no AI needed. The same code runs by hand (menu, terminal) or by an AI (MCP), with the same report | Tested against recorded real cases (3 drain traces, 9 rug cases) · every report says what it read, where it stopped and what's unknown · each job in its own folder with its own data |
-| **Version 1 transaction investigation** | Found that ~35–44% of Solana swaps had moved to a transaction format many apps couldn't read | Measured it, fixed my own API the same night, filed 45 reports; **fixes merged in 10 projects** (incl. elizaOS, rotki, Agent402, Chainflip, QuickNode), plus 3 fix PRs of my own. Nov 11: tested on mainnet that `@solana/web3.js` below 1.99.0 can't read version 1 even with the right setting, posted corrections on my own reports, and restarted the reports from a daily cloud job (10 a day, each checked against the repo's live code); paused Nov 12 to focus on direct offers to teams that sign API-built transactions |
-| **[Base Pulse](https://github.com/Timothymycompc/base-pulse)** | The same safety layer for agents paying on Base (EVM): recipient checks, approvals, sanctions list, x402 checks | Ran live Oct 14 – Nov 27 · offline during the rebuild |
-| **[CashOut Check](https://github.com/Timothymycompc/cashout-check)** | Paste an online casino, play-to-earn app or deposit wallet, get a plain scam-risk answer with sources | Built from real scam investigations; tests use recorded real cases |
-| **[Pulse Safety Desk](https://github.com/Timothymycompc/pulse-safety-desk)** | Entry for Cognizant's Open Agentic Web Challenge: an agent desk that checks wallets, tokens and transactions with Solana Pulse before anything is signed | Public repo, live tests passed · its hosted desk relies on Pulse, so it's offline until Pulse is back |
-| **Security lab (learning)** | Kali NetHunter on an unrooted phone, driven by Claude Code; deliberately broken practice APIs (IDOR, price tampering, no rate limit) attacked and then fixed | Own targets and legal labs only; next: web/API bug bounties inside each program's written scope |
-| **Telegram bots** | Public Solana Pulse checker | Offline with Pulse since Nov 27 |
-| **[Trading Review](https://github.com/Timothymycompc/trading-review)** | Honest backtests of memecoin bots, stock rules and forex systems — all code and raw data public | Locked test years, hidden data, tests committed before they ran; reports what *failed* |
-| **[Dev Log](https://github.com/Timothymycompc/dev-log)** | The full story: what I built, what broke, how I fixed it, what I learned | Timeline, lessons, security practices |
+## Projects
+<!-- projects:start -->
+| Project | What it is | Proof | Status | Links |
+|---|---|---|---|---|
+| **Solana Pulse** <sub>flagship</sub> | Safety gateway for AI agents: checks a transaction does exactly what was asked before signing, and whether a token is a known trap. 19 tools, MCP + HTTP, x402 USDC, packages for npm, PyPI, Coinbase AgentKit, elizaOS and Solana Agent Kit. | Benchmark 9/9 attack cases, 0 false alarms on 200 real transactions; official MCP registry + 4 curated lists. Being rebuilt off Google Cloud first. | ⚪ retired | [code](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) |
+| **Drain Check** | Free "was my wallet drained?" page: paste a wallet, transaction or Solscan link, see the biggest move, where the money went and the drain patterns found (lookalike dust, sweeper wallets, someone else paying the fees). | Fixed after a real case where an 83.9 SOL send was hidden behind dust spam. The trace now runs on my phone in Pulse Phone. | ⚪ retired | private |
+| **Rug Check** | Free "is this Solana token a rug pull?" page: Pulse's token check plus who traded it from launch (insider check). | Verdict first, insider check after. The check now runs on my phone in Pulse Phone. | ⚪ retired | private |
+| **Base Pulse** | The same safety layer for agents paying on Base (EVM): recipient checks, approvals, sanctions list, x402 checks. | Flagged 28/28 poisoned addresses, 0 of 88 real payments. | ⚪ retired | [code](https://github.com/Timothymycompc/base-pulse) |
+| **Pulse Safety Desk** | Open Agentic Web Challenge entry (Cognizant): an agent desk that checks Solana tokens, transactions and wallets for known scam traps before anything is signed. | Public repo; live tests passed while it ran. | ⚪ retired | [code](https://github.com/Timothymycompc/pulse-safety-desk) |
+| **Pocket Web** | Installable phone app and open agentic website: share anything from your phone and it picks the right agent site from the open agentic web's public list, asks your OK, and runs that site's agents in your browser. | Built for the Open Agentic Web Challenge, Nov 23-25. | ⚪ retired | [code](https://github.com/Timothymycompc/pocket-web) |
+| **CashOut Check** | Paste an online casino, play-to-earn game, Telegram game bot or deposit wallet and see the known ways people lose money there, before you deposit. | Built from real scams traced by hand; tests use recorded real cases; every fact sourced. | ⚪ retired | [code](https://github.com/Timothymycompc/cashout-check) |
+| **Trade Desk** | Memecoin trading desk that called Pulse's tools for its data. | Every memecoin lane lost in testing, so the lanes were retired (Nov 8-9); the results are in Trading Review. | ⚪ retired | private |
+| **V1 Ready** | Measured how many Solana swaps use version 1 transactions (35-44%) and found apps that couldn't read them. | 45 reports filed; fixes merged in other teams' code (see the badges). | ⚪ retired | [fixes](https://github.com/Timothymycompc#latest-bug-reports-and-fixes) |
+| **Telegram bot** | @SolanaPulseCheckBot: the public Solana Pulse checker in Telegram. | Answered from Pulse until Nov 27. | ⚪ retired | [bot](https://t.me/SolanaPulseCheckBot) |
+| **Firewood Buyers** | Found likely firewood buyers in 9 North Texas towns from free public data, with a request form and an owner bot. | Free data only. | ⚪ retired | no public link |
+| **Pulse Phone** <sub>private</sub> | The drain investigation and rug check, rebuilt to run on my phone: no cloud, no subscriptions, free RPC by default. A person at the terminal and an AI over MCP run the same code and get the same report. | Tested offline on recorded real cases (3 drain traces, 9 rug cases); every report says where it stopped and what's unknown. | 📱 on my phone | private |
+| **Pulse Research** <sub>private</sub> | The research behind the rug and drain checks, as two local pages: how many tokens and wallets were tested, how far back, the share with each sign, and where every number came from. | Its own store; never reads the checks' data or code. | 📱 on my phone | private |
+| **Ops center** <sub>private</sub> | One local page that starts when I type deb in Termux: runs every tool with any of its flags and shows each tool's reports. | Reads only each tool's manifest and asks each tool for the exact data it needs. | 📱 on my phone | private |
+| **Pulse Arcade** | Keno and 21 with free play credits, in the Solana Pulse style. No real money; odds shown. | Runs on GitHub Pages. | 🟢 live | [play](https://timothymycompc.github.io/pulse-arcade/) · [code](https://github.com/Timothymycompc/pulse-arcade) |
+| **Trading Review** | Honest backtests of memecoin, crypto, stock and forex systems: locked test years, hidden data, tests committed before they ran. | About 1.5k versions tested; publishes what failed, with all code and raw data. | 🔬 research | [results](https://timothymycompc.github.io/trading.html) · [code](https://github.com/Timothymycompc/trading-review) |
+| **Security lab** | Kali NetHunter on an unrooted phone, driven by Claude Code; deliberately broken practice APIs (IDOR, price tampering, no rate limit) attacked and then fixed. | Own targets and legal labs only. | 🔬 research | no public link |
+| **More bots** | Money Scan (open grants and bounties), Gig Bidder (job assistant, hard caps), Clip Drop (post a video everywhere). | Built, not deployed. | 🛠 built | [details](https://github.com/Timothymycompc/dev-log/blob/master/bots-and-tools.md) |
+| **Dev Log** | The full story: what I built, what broke, how I fixed it, what I learned. | Timeline, lessons, security practices, every number sourced. | 🟢 live | [read](https://github.com/Timothymycompc/dev-log) |
+
+<sub>🟢 live: open right now · 📱 on my phone: runs on my phone, no cloud · 🔬 research: research or learning · 🛠 built: built, never deployed · ⚪ retired: ran on Google Cloud; retired Nov 27 when the account was switched off</sub>
+<!-- projects:end -->
 
 ## Recent work
 <!-- recent:start -->
@@ -122,8 +133,8 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 ([full story in the dev log](https://github.com/Timothymycompc/dev-log))
 
 ## Time invested
-**≈ 256 hours from Aug 30 to Nov 11, 2026**, about six and a half full work weeks, all in off-work hours. Since Oct 10 I've worked on
-this **every day (33 of 33), about 7 hours a day.**
+<!-- hours:start -->
+**≈ 317 hours from Aug 30 to Nov 29, 2026**, all in off-work hours.
 
 | Project | ≈ Hours |
 |---|---|
@@ -135,12 +146,15 @@ this **every day (33 of 33), about 7 hours a day.**
 | Base Pulse | ~9 |
 | Freelance tools (Gig Bidder, gigs) | ~6 |
 | Night Desk (stocks + forex) | ~5 |
-| Firewood Buyers | ~4 |
 | Dev log + portfolio | ~5 |
+| Firewood Buyers | ~4 |
 | Rug Check + Drain Check, Money Scan, Clip Drop | ~3 |
-| **Total** | **≈ 256** (rows add to ~289 because some sessions overlap) |
+| **Aug 30 – Nov 11** | **≈ 256** |
+| Nov 12 – Nov 29: Pulse, Pocket Web, Safety Desk, Pulse Phone, Research, Ops center, Rug/Drain Check, profile + site | **≈ 61** |
+| **Total** | **≈ 317** |
 
-<sub>Counted through Nov 11; not updated since. Estimated from git commit sessions and AI-session history ([method + script](https://github.com/Timothymycompc/dev-log#time-spent-estimated)). Per-project rows overlap slightly where sessions ran in parallel.</sub>
+<sub>Aug 30 – Nov 11 (256 h) from git commit sessions plus AI-session history; Nov 12 – Nov 29 (61 h) from commit sessions only (193 commits, active 15 of 18 days), so the recent part is a floor. Rows overlap slightly where sessions ran in parallel. [Method + script](https://github.com/Timothymycompc/dev-log#time-spent-estimated).</sub>
+<!-- hours:end -->
 
 ## Strengths
 - **I ship complete systems.** API, database, payments, scheduled jobs, alerts, deploys with one-command rollback — on

@@ -1,7 +1,11 @@
 name: Update profile stats
 # Refreshes the issue / fix / merged-PR numbers and the latest-reports list from GitHub.
-# Runs shortly after each bug-report posting run (10:00 and 16:00 Dallas), once more at night, and on demand.
+# Also redraws the Projects table and hours from portfolio.json (the one list both the profile and the portfolio site use).
+# Runs shortly after each bug-report posting run (10:00 and 16:00 Dallas), once more at night, on demand, and when portfolio.json changes.
 on:
+  push:
+    branches: [main]
+    paths: [portfolio.json]
   schedule:
     - cron: "30 16 * * *"   # 10:30 Dallas (CST)
     - cron: "30 22 * * *"   # 16:30 Dallas (CST)
@@ -17,6 +21,7 @@ jobs:
       - run: python3 .github/scripts/update_stats.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: python3 .github/scripts/render_portfolio.py
       - name: Commit if anything changed
         run: |
           if git diff --quiet; then echo "no change"; exit 0; fi
