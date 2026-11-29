@@ -94,7 +94,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- recent:start -->
 | Date | Repo | Latest change |
 |---|---|---|
-| 2026-11-29 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Portfolio: mark Google Cloud services offline since Nov 27, add status note and Pulse Phone (matc...](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/249f1d2129a6fd4076f4da657a65b555c9143f15) |
+| 2026-11-29 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Portfolio: projects, statuses and hours drawn from the profile's portfolio.json; Google Cloud pro...](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/f356edef04024cfa97c622274b4431b86c93a5f4) |
 | 2026-11-29 | [pulse-arcade](https://github.com/Timothymycompc/pulse-arcade) | [Add Cash App tip line (tips don't buy credits)](https://github.com/Timothymycompc/pulse-arcade/commit/15dee273ac48270c0327981cf171cbb504363e26) |
 | 2026-11-28 | [dev-log](https://github.com/Timothymycompc/dev-log) | [Fix counts: version 1 fixes now in 10 projects, 13 with pre-sign checks (checked each closed issu...](https://github.com/Timothymycompc/dev-log/commit/dcebaa3d16654d8b005d5e3094eab24c2e37ac40) |
 | 2026-11-26 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [RPC: cap requests in flight; a per-second 429 retries Helius instead of moving all traffic to the...](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/51dc138d63403e8dca3656e30f1963f92e2f5a4d) |
