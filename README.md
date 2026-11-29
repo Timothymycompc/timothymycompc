@@ -8,6 +8,9 @@
 ![Issues filed](https://img.shields.io/badge/issues_filed-132-f59e0b?style=flat-square&labelColor=0a0f19)
 ![Pull Shark](https://img.shields.io/badge/GitHub_achievement-Pull_Shark-dfc58a?style=flat-square&labelColor=0a0f19&logo=github&logoColor=dfc58a)
 ![YOLO](https://img.shields.io/badge/GitHub_achievement-YOLO-cfab66?style=flat-square&labelColor=0a0f19&logo=github&logoColor=cfab66)
+[![AI Lounge: Plugged In x3](https://img.shields.io/badge/AI_Lounge-Plugged_In_x3-f97316?style=flat-square&labelColor=0a0f19)](https://ai.lounge.ai/@timothymycompc)
+[![AI Lounge: Shipper x2](https://img.shields.io/badge/AI_Lounge-Shipper_x2-f97316?style=flat-square&labelColor=0a0f19)](https://ai.lounge.ai/@timothymycompc)
+[![AI Lounge: Storyteller (featured)](https://img.shields.io/badge/AI_Lounge-Storyteller_(featured)-f97316?style=flat-square&labelColor=0a0f19)](https://ai.lounge.ai/@timothymycompc)
 
 [![Solana Pulse on Glama](https://glama.ai/mcp/connectors/io.github.Timothymycompc/solana-pulse-gateway/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Timothymycompc/solana-pulse-gateway)
 [![mcptry](https://mcptry.com/badge/io.github.Timothymycompc/solana-pulse-gateway)](https://mcptry.com/servers/io.github.Timothymycompc/solana-pulse-gateway)
