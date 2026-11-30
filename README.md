@@ -94,12 +94,12 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- recent:start -->
 | Date | Repo | Latest change |
 |---|---|---|
+| 2026-11-01 | [opayque](https://github.com/Timothymycompc/opayque) | [page polish](https://github.com/Timothymycompc/opayque/commit/90b5eaea89c8c0e5d64d5be1385e0d48491b9c9b) |
 | 2026-11-29 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Portfolio: projects, statuses and hours drawn from the profile's portfolio.json; Google Cloud pro...](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/f356edef04024cfa97c622274b4431b86c93a5f4) |
 | 2026-11-29 | [pulse-arcade](https://github.com/Timothymycompc/pulse-arcade) | [Add Cash App tip line (tips don't buy credits)](https://github.com/Timothymycompc/pulse-arcade/commit/15dee273ac48270c0327981cf171cbb504363e26) |
 | 2026-11-28 | [dev-log](https://github.com/Timothymycompc/dev-log) | [Fix counts: version 1 fixes now in 10 projects, 13 with pre-sign checks (checked each closed issu...](https://github.com/Timothymycompc/dev-log/commit/dcebaa3d16654d8b005d5e3094eab24c2e37ac40) |
 | 2026-11-26 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [RPC: cap requests in flight; a per-second 429 retries Helius instead of moving all traffic to the...](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/51dc138d63403e8dca3656e30f1963f92e2f5a4d) |
 | 2026-11-25 | [pulse-safety-desk](https://github.com/Timothymycompc/pulse-safety-desk) | [Free model runs on paid Vertex AI; privacy and terms pages; 18+ note](https://github.com/Timothymycompc/pulse-safety-desk/commit/20f8eedf6df4646466f179b9e7197f7585ccbc24) |
-| 2026-11-25 | [pocket-web](https://github.com/Timothymycompc/pocket-web) | [Free model runs on paid Vertex AI; privacy and terms page; 18+ note](https://github.com/Timothymycompc/pocket-web/commit/1b78d3db3bd109462208df6d6a89f8bc4f7cd0a4) |
 
 <sub>Updated automatically from my public repos' commits.</sub>
 <!-- recent:end -->
