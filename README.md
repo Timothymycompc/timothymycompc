@@ -94,8 +94,8 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- recent:start -->
 | Date | Repo | Latest change |
 |---|---|---|
-| 2026-12-04 | [rug-odds-board](https://github.com/Timothymycompc/rug-odds-board) | [Board: 3 markets, 2026-12-04T07:55:44.725Z](https://github.com/Timothymycompc/rug-odds-board/commit/877b03f70aaabb3d6260d1a3067fdfc486174210) |
 | 2026-11-29 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Portfolio: projects, statuses and hours drawn from the profile's portfolio.json; Google Cloud pro...](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/f356edef04024cfa97c622274b4431b86c93a5f4) |
+| 2026-12-04 | [rug-odds-board](https://github.com/Timothymycompc/rug-odds-board) | [Board: 3 markets, 2026-12-04T07:55:44.725Z](https://github.com/Timothymycompc/rug-odds-board/commit/877b03f70aaabb3d6260d1a3067fdfc486174210) |
 | 2026-11-01 | [opayque](https://github.com/Timothymycompc/opayque) | [page polish](https://github.com/Timothymycompc/opayque/commit/90b5eaea89c8c0e5d64d5be1385e0d48491b9c9b) |
 | 2026-11-29 | [pulse-arcade](https://github.com/Timothymycompc/pulse-arcade) | [Add Cash App tip line (tips don't buy credits)](https://github.com/Timothymycompc/pulse-arcade/commit/15dee273ac48270c0327981cf171cbb504363e26) |
 | 2026-11-28 | [dev-log](https://github.com/Timothymycompc/dev-log) | [Fix counts: version 1 fixes now in 10 projects, 13 with pre-sign checks (checked each closed issu...](https://github.com/Timothymycompc/dev-log/commit/dcebaa3d16654d8b005d5e3094eab24c2e37ac40) |
