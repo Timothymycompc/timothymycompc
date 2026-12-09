@@ -94,7 +94,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- recent:start -->
 | Date | Repo | Latest change |
 |---|---|---|
-| 2026-12-08 | [tsh-dist](https://github.com/Timothymycompc/tsh-dist) | [Publish v15 (v1.05): citation auto-fill + Word-to-class](https://github.com/Timothymycompc/tsh-dist/commit/dd19ea60b9bf65b88f0e540902df2faf1e4d7733) |
+| 2026-12-08 | [tsh-dist](https://github.com/Timothymycompc/tsh-dist) | [Publish v17 (v1.07): save to Documents, page breaks instead of section breaks](https://github.com/Timothymycompc/tsh-dist/commit/81f1fbb77f00c1df5418efd40f537da3e0f1e583) |
 | 2026-11-29 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Portfolio: projects, statuses and hours drawn from the profile's portfolio.json; Google Cloud pro...](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/f356edef04024cfa97c622274b4431b86c93a5f4) |
 | 2026-12-04 | [rug-odds-board](https://github.com/Timothymycompc/rug-odds-board) | [Board: 3 markets, 2026-12-04T07:55:44.725Z](https://github.com/Timothymycompc/rug-odds-board/commit/877b03f70aaabb3d6260d1a3067fdfc486174210) |
 | 2026-11-01 | [opayque](https://github.com/Timothymycompc/opayque) | [page polish](https://github.com/Timothymycompc/opayque/commit/90b5eaea89c8c0e5d64d5be1385e0d48491b9c9b) |
