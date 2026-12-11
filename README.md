@@ -4,7 +4,7 @@
 
 <!-- badges:start -->
 ![Fixes merged](https://img.shields.io/badge/upstream_fixes_from_my_reports-15_projects-10b981?style=flat-square&labelColor=0a0f19)
-![Merged PRs](https://img.shields.io/badge/merged_PRs-4-10b981?style=flat-square&labelColor=0a0f19)
+![Merged PRs](https://img.shields.io/badge/merged_PRs-5-10b981?style=flat-square&labelColor=0a0f19)
 ![Issues filed](https://img.shields.io/badge/issues_filed-131-f59e0b?style=flat-square&labelColor=0a0f19)
 ![Pull Shark x2](https://img.shields.io/badge/GitHub_achievement-Pull_Shark_x2-dfc58a?style=flat-square&labelColor=0a0f19&logo=github&logoColor=dfc58a)
 ![YOLO](https://img.shields.io/badge/GitHub_achievement-YOLO-cfab66?style=flat-square&labelColor=0a0f19&logo=github&logoColor=cfab66)
@@ -94,9 +94,9 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- recent:start -->
 | Date | Repo | Latest change |
 |---|---|---|
+| 2026-11-29 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Portfolio: projects, statuses and hours drawn from the profile's portfolio.json; Google Cloud pro...](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/f356edef04024cfa97c622274b4431b86c93a5f4) |
 | 2026-12-10 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [Moved: hosted service now at https://solana.pulsegateway.dev [skip ci]](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/5ddfe0e80500e78fe16f0aedba39ba2d2e657dcf) |
 | 2026-12-08 | [tsh-dist](https://github.com/Timothymycompc/tsh-dist) | [Publish v17 (v1.07): save to Documents, page breaks instead of section breaks](https://github.com/Timothymycompc/tsh-dist/commit/81f1fbb77f00c1df5418efd40f537da3e0f1e583) |
-| 2026-11-29 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Portfolio: projects, statuses and hours drawn from the profile's portfolio.json; Google Cloud pro...](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/f356edef04024cfa97c622274b4431b86c93a5f4) |
 | 2026-12-04 | [rug-odds-board](https://github.com/Timothymycompc/rug-odds-board) | [Board: 3 markets, 2026-12-04T07:55:44.725Z](https://github.com/Timothymycompc/rug-odds-board/commit/877b03f70aaabb3d6260d1a3067fdfc486174210) |
 | 2026-11-01 | [opayque](https://github.com/Timothymycompc/opayque) | [page polish](https://github.com/Timothymycompc/opayque/commit/90b5eaea89c8c0e5d64d5be1385e0d48491b9c9b) |
 | 2026-11-29 | [pulse-arcade](https://github.com/Timothymycompc/pulse-arcade) | [Add Cash App tip line (tips don't buy credits)](https://github.com/Timothymycompc/pulse-arcade/commit/15dee273ac48270c0327981cf171cbb504363e26) |
@@ -117,7 +117,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 | 2026-11-17 | [ParanormalRave/daxthebot#5](https://github.com/ParanormalRave/daxthebot/issues/5) | jupiter executeSwap: check the Jupiter transaction before executeSwap() signs it | open |
 | 2026-11-17 | [MuzzaiyyanHussain/sniper-bot#1](https://github.com/MuzzaiyyanHussain/sniper-bot/issues/1) | sign_transaction: check the Jupiter transaction before sign_transaction() signs it | open |
 
-<sub>Updated automatically from GitHub: 131 issues filed, 15 projects fixed a bug I reported, 4 merged PRs.</sub>
+<sub>Updated automatically from GitHub: 131 issues filed, 15 projects fixed a bug I reported, 5 merged PRs.</sub>
 <!-- latest:end -->
 
 ## What the first three months taught me
