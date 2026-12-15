@@ -94,8 +94,8 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- recent:start -->
 | Date | Repo | Latest change |
 |---|---|---|
+| 2026-12-15 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [README: the gateway now has 11 tools (tx_version added) [skip ci]](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/bf2c1a7d86dd6ee13e7c3afc297cf66eb9c64787) |
 | 2026-12-14 | [dev-log](https://github.com/Timothymycompc/dev-log) | [Pictures of the Pulse tools for the dev.to guide](https://github.com/Timothymycompc/dev-log/commit/5ffc96570d70c7ce36b8b9ed98033f703046ab3d) |
-| 2026-12-14 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [Check the live gateway from outside every 10 minutes [skip ci]](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/ff3b15a461c29832e4ed7bcc31c989597cb0a52a) |
 | 2026-11-29 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Portfolio: projects, statuses and hours drawn from the profile's portfolio.json; Google Cloud pro...](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/f356edef04024cfa97c622274b4431b86c93a5f4) |
 | 2026-12-08 | [tsh-dist](https://github.com/Timothymycompc/tsh-dist) | [Publish v17 (v1.07): save to Documents, page breaks instead of section breaks](https://github.com/Timothymycompc/tsh-dist/commit/81f1fbb77f00c1df5418efd40f537da3e0f1e583) |
 | 2026-12-04 | [rug-odds-board](https://github.com/Timothymycompc/rug-odds-board) | [Board: 3 markets, 2026-12-04T07:55:44.725Z](https://github.com/Timothymycompc/rug-odds-board/commit/877b03f70aaabb3d6260d1a3067fdfc486174210) |
