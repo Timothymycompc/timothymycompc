@@ -5,7 +5,7 @@
     "local": "runs on my phone, no cloud",
     "research": "research or learning",
     "built": "built, never deployed",
-    "retired": "ran on Google Cloud; retired Nov 27 when the account was switched off"
+    "retired": "ran on Google Cloud; retired Nov 27 when the account was switched off, not rebuilt"
   },
   "hours": {
     "total": 317,
@@ -69,10 +69,18 @@
     {
       "name": "Solana Pulse",
       "tag": "flagship",
-      "status": "retired",
-      "about": "Safety gateway for AI agents: checks a transaction does exactly what was asked before signing, and whether a token is a known trap. 19 tools, MCP + HTTP, x402 USDC, packages for npm, PyPI, Coinbase AgentKit, elizaOS and Solana Agent Kit.",
-      "proof": "Benchmark 9/9 attack cases, 0 false alarms on 200 real transactions; official MCP registry + 4 curated lists. Being rebuilt off Google Cloud first.",
+      "status": "live",
+      "about": "Pulse Gateway: safety checks for AI agents and people on Solana. Checks that a transaction does exactly what was asked before signing, and whether a token is a known trap. 11 tools over MCP + HTTP, 25 free calls a day per tool, then x402 USDC; packages for npm, PyPI, Coinbase AgentKit and Solana Agent Kit.",
+      "proof": "Benchmark 9/9 attack cases, 0 false alarms on 200 real transactions; official MCP registry + 4 curated lists. Back online since Dec 10 on its own server, off Google Cloud.",
       "links": [
+        {
+          "label": "site",
+          "url": "https://solana.pulsegateway.dev"
+        },
+        {
+          "label": "connect",
+          "url": "https://solana.pulsegateway.dev/#connect"
+        },
         {
           "label": "code",
           "url": "https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway"
@@ -92,21 +100,26 @@
     },
     {
       "name": "Rug Check",
-      "status": "retired",
+      "status": "live",
       "about": "Free \"is this Solana token a rug pull?\" page: Pulse's token check plus who traded it from launch (insider check).",
-      "proof": "Verdict first, insider check after. The check now runs on my phone in Pulse Phone.",
+      "proof": "Verdict first, insider check after. Now the rug_check tool on Pulse Gateway, and in Pulse Phone on my phone.",
       "links": [
         {
-          "label": "private"
+          "label": "site",
+          "url": "https://solana.pulsegateway.dev"
         }
       ]
     },
     {
       "name": "Base Pulse",
-      "status": "retired",
-      "about": "The same safety layer for agents paying on Base (EVM): recipient checks, approvals, sanctions list, x402 checks.",
-      "proof": "Flagged 28/28 poisoned addresses, 0 of 88 real payments.",
+      "status": "live",
+      "about": "The same safety layer for agents paying on Base (EVM): recipient checks, approvals, sanctions list, x402 checks. 14 tools over MCP + HTTP.",
+      "proof": "Flagged 28/28 poisoned addresses, 0 of 88 real payments. Back online since Dec 15 at base.pulsegateway.dev.",
       "links": [
+        {
+          "label": "site",
+          "url": "https://base.pulsegateway.dev"
+        },
         {
           "label": "code",
           "url": "https://github.com/Timothymycompc/base-pulse"

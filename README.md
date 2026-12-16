@@ -25,18 +25,18 @@ projects including elizaOS, rotki, Agent402, Chainflip and QuickNode. The live l
 **Portfolio site: [timothymycompc.github.io](https://timothymycompc.github.io)**
 
 I build **safety tools for AI agents and people who move money on Solana**, and I test them honestly. Since August 2026,
-in my off-work hours and mostly from a phone, I've shipped a production API on Google Cloud, two free public safety websites, Telegram bots, an
+in my off-work hours and mostly from a phone, I've shipped a production API (now on my own server), two free public safety websites, Telegram bots, an
 ecosystem-wide bug investigation that got fixes merged in other teams' code, and a public, fully reproducible trading
 research project.
 
-> **Status, Nov 29:** everything that ran on my Google Cloud account is **retired**: a billing problem switched it all off at once on
-> Nov 27 (Solana Pulse, Base Pulse, Drain Check, Rug Check, Pocket Web and more). The code is safe and nothing was lost. I'm rebuilding
-> each tool as its own small project with a clear scope that runs locally first; the drain and rug checks already run on my phone.
-> ([full update](https://github.com/Timothymycompc/dev-log/blob/master/updates/2026-11-28-pulse-offline.md))
+> **Status, Dec 16: Pulse is back.** A Google Cloud billing problem switched everything off on Nov 27
+> ([what happened](https://github.com/Timothymycompc/dev-log/blob/master/updates/2026-11-28-pulse-offline.md)). The Solana tools
+> now run on my own server at **[solana.pulsegateway.dev](https://solana.pulsegateway.dev)** (11 tools, since Dec 10) and the Base tools at
+> **[base.pulsegateway.dev](https://base.pulsegateway.dev)** (14 tools, since Dec 15). The drain check runs on my phone; the rest stay retired.
 
 ## Install Solana Pulse
-Check a Solana transaction before your agent signs it. **The hosted gateway is retired (since Nov 27)**:
-the packages still install, but their calls fail until the rebuilt gateway is up.
+Check a Solana transaction before your agent signs it. Every tool gives **25 free calls a day**, then a small
+per-call price in USDC over x402. Calls that fail are never charged.
 
 [![npm](https://img.shields.io/npm/v/solana-pulse?label=npm%20solana-pulse&style=flat-square&labelColor=0a0f19&color=dfc58a&logo=npm)](https://www.npmjs.com/package/solana-pulse)
 [![PyPI](https://img.shields.io/pypi/v/solana-pulse?label=pypi%20solana-pulse&style=flat-square&labelColor=0a0f19&color=dfc58a&logo=pypi&logoColor=dfc58a)](https://pypi.org/project/solana-pulse/)
@@ -49,9 +49,9 @@ the packages still install, but their calls fail until the rebuilt gateway is up
 | JavaScript / TypeScript | `npm install solana-pulse` |
 | Python | `pip install solana-pulse` |
 | Coinbase AgentKit | `npm install agentkit-solana-pulse` |
-| elizaOS | `npm install elizaos-plugin-solana-pulse` |
+| elizaOS | `npm install elizaos-plugin-solana-pulse`, then set `PULSE_URL=https://solana.pulsegateway.dev` (0.1.0 still has the old address; an update is coming) |
 | Solana Agent Kit (SendAI) | `npm install solana-agent-kit-plugin-pulse` |
-| Any MCP client (Claude, Cursor…) | retired with Google Cloud; the new URL goes here when the rebuild is up |
+| Any MCP client (Claude, Cursor, VS Code…) | `https://solana.pulsegateway.dev/mcp` (Streamable HTTP), Base: `https://base.pulsegateway.dev/mcp`. Step by step: [Connect page](https://solana.pulsegateway.dev/#connect) |
 
 ```js
 import { checkBeforeSign } from "solana-pulse";
@@ -67,10 +67,10 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- projects:start -->
 | Project | What it is | Proof | Status | Links |
 |---|---|---|---|---|
-| **Solana Pulse** <sub>flagship</sub> | Safety gateway for AI agents: checks a transaction does exactly what was asked before signing, and whether a token is a known trap. 19 tools, MCP + HTTP, x402 USDC, packages for npm, PyPI, Coinbase AgentKit, elizaOS and Solana Agent Kit. | Benchmark 9/9 attack cases, 0 false alarms on 200 real transactions; official MCP registry + 4 curated lists. Being rebuilt off Google Cloud first. | ⚪ retired | [code](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) |
+| **Solana Pulse** <sub>flagship</sub> | Pulse Gateway: safety checks for AI agents and people on Solana. Checks that a transaction does exactly what was asked before signing, and whether a token is a known trap. 11 tools over MCP + HTTP, 25 free calls a day per tool, then x402 USDC; packages for npm, PyPI, Coinbase AgentKit and Solana Agent Kit. | Benchmark 9/9 attack cases, 0 false alarms on 200 real transactions; official MCP registry + 4 curated lists. Back online since Dec 10 on its own server, off Google Cloud. | 🟢 live | [site](https://solana.pulsegateway.dev) · [connect](https://solana.pulsegateway.dev/#connect) · [code](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) |
 | **Drain Check** | Free "was my wallet drained?" page: paste a wallet, transaction or Solscan link, see the biggest move, where the money went and the drain patterns found (lookalike dust, sweeper wallets, someone else paying the fees). | Fixed after a real case where an 83.9 SOL send was hidden behind dust spam. The trace now runs on my phone in Pulse Phone. | ⚪ retired | private |
-| **Rug Check** | Free "is this Solana token a rug pull?" page: Pulse's token check plus who traded it from launch (insider check). | Verdict first, insider check after. The check now runs on my phone in Pulse Phone. | ⚪ retired | private |
-| **Base Pulse** | The same safety layer for agents paying on Base (EVM): recipient checks, approvals, sanctions list, x402 checks. | Flagged 28/28 poisoned addresses, 0 of 88 real payments. | ⚪ retired | [code](https://github.com/Timothymycompc/base-pulse) |
+| **Rug Check** | Free "is this Solana token a rug pull?" page: Pulse's token check plus who traded it from launch (insider check). | Verdict first, insider check after. Now the rug_check tool on Pulse Gateway, and in Pulse Phone on my phone. | 🟢 live | [site](https://solana.pulsegateway.dev) |
+| **Base Pulse** | The same safety layer for agents paying on Base (EVM): recipient checks, approvals, sanctions list, x402 checks. 14 tools over MCP + HTTP. | Flagged 28/28 poisoned addresses, 0 of 88 real payments. Back online since Dec 15 at base.pulsegateway.dev. | 🟢 live | [site](https://base.pulsegateway.dev) · [code](https://github.com/Timothymycompc/base-pulse) |
 | **Pulse Safety Desk** | Open Agentic Web Challenge entry (Cognizant): an agent desk that checks Solana tokens, transactions and wallets for known scam traps before anything is signed. | Public repo; live tests passed while it ran. | ⚪ retired | [code](https://github.com/Timothymycompc/pulse-safety-desk) |
 | **Pocket Web** | Installable phone app and open agentic website: share anything from your phone and it picks the right agent site from the open agentic web's public list, asks your OK, and runs that site's agents in your browser. | Built for the Open Agentic Web Challenge, Nov 23-25. | ⚪ retired | [code](https://github.com/Timothymycompc/pocket-web) |
 | **CashOut Check** | Paste an online casino, play-to-earn game, Telegram game bot or deposit wallet and see the known ways people lose money there, before you deposit. | Built from real scams traced by hand; tests use recorded real cases; every fact sourced. | ⚪ retired | [code](https://github.com/Timothymycompc/cashout-check) |
@@ -87,7 +87,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 | **More bots** | Money Scan (open grants and bounties), Gig Bidder (job assistant, hard caps), Clip Drop (post a video everywhere). | Built, not deployed. | 🛠 built | [details](https://github.com/Timothymycompc/dev-log/blob/master/bots-and-tools.md) |
 | **Dev Log** | The full story: what I built, what broke, how I fixed it, what I learned. | Timeline, lessons, security practices, every number sourced. | 🟢 live | [read](https://github.com/Timothymycompc/dev-log) |
 
-<sub>🟢 live: open right now · 📱 on my phone: runs on my phone, no cloud · 🔬 research: research or learning · 🛠 built: built, never deployed · ⚪ retired: ran on Google Cloud; retired Nov 27 when the account was switched off</sub>
+<sub>🟢 live: open right now · 📱 on my phone: runs on my phone, no cloud · 🔬 research: research or learning · 🛠 built: built, never deployed · ⚪ retired: ran on Google Cloud; retired Nov 27 when the account was switched off, not rebuilt</sub>
 <!-- projects:end -->
 
 ## Recent work
@@ -157,14 +157,14 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- hours:end -->
 
 ## Strengths
-- **I ship complete systems.** API, database, payments, scheduled jobs, alerts, deploys with one-command rollback — on
-  Google Cloud Run, Cloud SQL, Scheduler, Secret Manager and Cloud Build.
+- **I ship complete systems.** API, database, payments, scheduled jobs, alerts, deploys with one-command rollback. Today on
+  my own Linux server (Caddy, PostgreSQL, systemd, an encrypted key vault); before Nov 27 on Google Cloud Run and Cloud SQL.
 - **I measure instead of claiming.** Recorded real-world test cases, public benchmarks, track records that include misses,
   and backtests built to catch my own luck.
 - **I find real problems in real data.** The version 1 transaction bug came from reading mainnet blocks, not from an issue
   someone else filed.
-- **Security-minded with money.** Secrets only in Secret Manager, hard spending limits and kill switches on wallets,
-  check-before-sign on every transaction, no IP addresses stored. ([how](https://github.com/Timothymycompc/dev-log/blob/master/security.md))
+- **Security-minded with money.** Secrets only in an encrypted key vault, hard spending limits and kill switches on wallets,
+  check-before-sign on every transaction, and a [privacy page](https://solana.pulsegateway.dev/privacy) that says exactly what is kept and for how long. ([how](https://github.com/Timothymycompc/dev-log/blob/master/security.md))
 - **I get a lot out of AI tools, and I check their work.** Claude Code and Gemini as pair-programmer and reviewer, with
   tests and numbers as the referee. ([what I learned](https://github.com/Timothymycompc/dev-log/blob/master/apis-cloud-ai.md))
 - **Resourceful.** Most of this was built on a phone, with free data sources wherever possible.
@@ -172,7 +172,8 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 ## Still working on
 - **Writing code without AI help.** I direct and review AI-written code well; my hand-coding fundamentals are what I'm
   building up next.
-- **The rebuild.** Moving every project off Google Cloud, one at a time, each tested before it goes live. Pulse goes first.
+- **The rebuild.** Moving projects off Google Cloud one at a time, each tested before it goes live. Solana Pulse (Dec 10) and
+  Base Pulse (Dec 15) are done; next is the elizaOS plugin update.
 - **Getting real users.** Pulse has handled 180k+ calls, but those were directories, monitors and tests, not customers.
   Distribution is the skill I'm learning now. Nov 11–19 I offered about 80 agent teams a free month of pre-sign
   checks, each pointing at the exact line where their agent signs without checking. None started calling Pulse (two
@@ -180,7 +181,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 - **Finishing before starting.** A few bots are built but not yet deployed, so I'm working to one project at a time.
 
 ## Tools I use
-`TypeScript` `Node.js / Express` `Python` `PostgreSQL` `Google Cloud Run · Cloud SQL · Scheduler · Secret Manager · Cloud Build · Storage`
+`TypeScript` `Node.js / Express` `Python` `PostgreSQL` `Linux server · Caddy · systemd` `Google Cloud Run · Cloud SQL (until Nov 27)`
 `Solana (web3.js, kit, Jupiter, Helius)` `Base / EVM` `MCP` `x402 payments` `Telegram Bot API` `GitHub Actions (OIDC publishing)`
 `Termux (Debian on Android)` `Claude Code` `Gemini / Antigravity`
 
