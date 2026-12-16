@@ -3,7 +3,7 @@
 <p align="center">
 
 <!-- badges:start -->
-![Fixes merged](https://img.shields.io/badge/upstream_fixes_from_my_reports-15_projects-10b981?style=flat-square&labelColor=0a0f19)
+![Fixes merged](https://img.shields.io/badge/upstream_fixes_from_my_reports-16_projects-10b981?style=flat-square&labelColor=0a0f19)
 ![Merged PRs](https://img.shields.io/badge/merged_PRs-5-10b981?style=flat-square&labelColor=0a0f19)
 ![Issues filed](https://img.shields.io/badge/issues_filed-132-f59e0b?style=flat-square&labelColor=0a0f19)
 ![Pull Shark x2](https://img.shields.io/badge/GitHub_achievement-Pull_Shark_x2-dfc58a?style=flat-square&labelColor=0a0f19&logo=github&logoColor=dfc58a)
@@ -94,12 +94,12 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- recent:start -->
 | Date | Repo | Latest change |
 |---|---|---|
-| 2026-12-15 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [Agent Kit plugin 0.1.1: the hosted Pulse Gateway address and its 11 tools](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/8ca2112559646bcc44bcfd9ff8cec584ea720a5a) |
+| 2026-12-16 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [Package tests: include the Agent Kit plugin (agent-kit/)](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/a1660c61200c77ad1719a7433ad1a04e27b4bd51) |
+| 2026-12-16 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Follow gateway.json 'previous' entries per service (solana or base)](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/50ecdf36660a6b5c4950fe5a94ef6e37146c5ea9) |
+| 2026-12-16 | [pulse-safety-desk](https://github.com/Timothymycompc/pulse-safety-desk) | [README: point at the live Pulse Gateway; mark Google Cloud addresses retired](https://github.com/Timothymycompc/pulse-safety-desk/commit/7490f736c76d98a76aa11b63df78350e3f691176) |
+| 2026-12-16 | [cashout-check](https://github.com/Timothymycompc/cashout-check) | [README: point at the live Pulse Gateway; mark Google Cloud addresses retired](https://github.com/Timothymycompc/cashout-check/commit/4433ada8de423ae180e56f924601ecbfbcb523b0) |
+| 2026-12-16 | [base-pulse](https://github.com/Timothymycompc/base-pulse) | [README: point at the live Pulse Gateway; mark Google Cloud addresses retired](https://github.com/Timothymycompc/base-pulse/commit/7522c18b22c828d45e490009af6d2f1a320c380c) |
 | 2026-12-14 | [dev-log](https://github.com/Timothymycompc/dev-log) | [Pictures of the Pulse tools for the dev.to guide](https://github.com/Timothymycompc/dev-log/commit/5ffc96570d70c7ce36b8b9ed98033f703046ab3d) |
-| 2026-11-29 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Portfolio: projects, statuses and hours drawn from the profile's portfolio.json; Google Cloud pro...](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/f356edef04024cfa97c622274b4431b86c93a5f4) |
-| 2026-12-08 | [tsh-dist](https://github.com/Timothymycompc/tsh-dist) | [Publish v17 (v1.07): save to Documents, page breaks instead of section breaks](https://github.com/Timothymycompc/tsh-dist/commit/81f1fbb77f00c1df5418efd40f537da3e0f1e583) |
-| 2026-12-04 | [rug-odds-board](https://github.com/Timothymycompc/rug-odds-board) | [Board: 3 markets, 2026-12-04T07:55:44.725Z](https://github.com/Timothymycompc/rug-odds-board/commit/877b03f70aaabb3d6260d1a3067fdfc486174210) |
-| 2026-11-01 | [opayque](https://github.com/Timothymycompc/opayque) | [page polish](https://github.com/Timothymycompc/opayque/commit/90b5eaea89c8c0e5d64d5be1385e0d48491b9c9b) |
 
 <sub>Updated automatically from my public repos' commits.</sub>
 <!-- recent:end -->
@@ -108,7 +108,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- latest:start -->
 | Date | Issue | What it's about | State |
 |---|---|---|---|
-| 2026-12-16 | [oven-sh/bun#50912](https://github.com/oven-sh/bun/issues/50912) | panic: malloc: pointer is not the start of an allocated block (1.5.0 regression, 1.4.6 OK) on Linux arm64 in Claude Code | open |
+| 2026-12-16 | [oven-sh/bun#50912](https://github.com/oven-sh/bun/issues/50912) | panic: malloc: pointer is not the start of an allocated block (1.5.0 regression, 1.4.6 OK) on Linux arm64 in Claude Code | fixed |
 | 2026-12-03 | [Cavenfish/bonanca#2](https://github.com/Cavenfish/bonanca/issues/2) | docs/src/defi/solana.md: 6 of the 7 "Common Solana token addresses" are wrong | fixed |
 | 2026-11-26 | [Sproutsking/GrovaApp#8](https://github.com/Sproutsking/GrovaApp/issues/8) | web3-verify-payment can't see Solana payments sent as version 1 transactions | open |
 | 2026-11-26 | [nicitaacom/23_store#115](https://github.com/nicitaacom/23_store/issues/115) | wallet-payment verify fails for Solana payments sent as version 1 transactions | open |
@@ -117,7 +117,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 | 2026-11-17 | [Riftn/riftn-mobile#3212](https://github.com/Riftn/riftn-mobile/issues/3212) | dex-solana-trade: check the Jupiter transaction before sign() signs it | fixed |
 | 2026-11-17 | [ParanormalRave/daxthebot#5](https://github.com/ParanormalRave/daxthebot/issues/5) | jupiter executeSwap: check the Jupiter transaction before executeSwap() signs it | open |
 
-<sub>Updated automatically from GitHub: 132 issues filed, 15 projects fixed a bug I reported, 5 merged PRs.</sub>
+<sub>Updated automatically from GitHub: 132 issues filed, 16 projects fixed a bug I reported, 5 merged PRs.</sub>
 <!-- latest:end -->
 
 ## What the first three months taught me
