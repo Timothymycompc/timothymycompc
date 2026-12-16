@@ -49,7 +49,7 @@ per-call price in USDC over x402. Calls that fail are never charged.
 | JavaScript / TypeScript | `npm install solana-pulse` |
 | Python | `pip install solana-pulse` |
 | Coinbase AgentKit | `npm install agentkit-solana-pulse` |
-| elizaOS | `npm install elizaos-plugin-solana-pulse`, then set `PULSE_URL=https://solana.pulsegateway.dev` (0.1.0 still has the old address; an update is coming) |
+| elizaOS | `npm install elizaos-plugin-solana-pulse` |
 | Solana Agent Kit (SendAI) | `npm install solana-agent-kit-plugin-pulse` |
 | Any MCP client (Claude, Cursor, VS Code…) | `https://solana.pulsegateway.dev/mcp` (Streamable HTTP), Base: `https://base.pulsegateway.dev/mcp`. Step by step: [Connect page](https://solana.pulsegateway.dev/#connect) |
 
@@ -172,8 +172,8 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 ## Still working on
 - **Writing code without AI help.** I direct and review AI-written code well; my hand-coding fundamentals are what I'm
   building up next.
-- **The rebuild.** Moving projects off Google Cloud one at a time, each tested before it goes live. Solana Pulse (Dec 10) and
-  Base Pulse (Dec 15) are done; next is the elizaOS plugin update.
+- **The rebuild.** Moving projects off Google Cloud one at a time, each tested before it goes live. Solana Pulse (Dec 10), Base Pulse (Dec 15)
+  and every package (elizaOS plugin 0.1.1, Dec 16) are done.
 - **Getting real users.** Pulse has handled 180k+ calls, but those were directories, monitors and tests, not customers.
   Distribution is the skill I'm learning now. Nov 11–19 I offered about 80 agent teams a free month of pre-sign
   checks, each pointing at the exact line where their agent signs without checking. None started calling Pulse (two
