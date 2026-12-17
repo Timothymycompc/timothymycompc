@@ -94,7 +94,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- recent:start -->
 | Date | Repo | Latest change |
 |---|---|---|
-| 2026-12-16 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [Package tests: include the Agent Kit plugin (agent-kit/)](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/a1660c61200c77ad1719a7433ad1a04e27b4bd51) |
+| 2026-12-17 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [README: separate the hosted service from this repo](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/fd600bdf6237b8590f758a78144a5fe29ad40423) |
 | 2026-12-16 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Follow gateway.json 'previous' entries per service (solana or base)](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/50ecdf36660a6b5c4950fe5a94ef6e37146c5ea9) |
 | 2026-12-16 | [pulse-safety-desk](https://github.com/Timothymycompc/pulse-safety-desk) | [README: point at the live Pulse Gateway; mark Google Cloud addresses retired](https://github.com/Timothymycompc/pulse-safety-desk/commit/7490f736c76d98a76aa11b63df78350e3f691176) |
 | 2026-12-16 | [cashout-check](https://github.com/Timothymycompc/cashout-check) | [README: point at the live Pulse Gateway; mark Google Cloud addresses retired](https://github.com/Timothymycompc/cashout-check/commit/4433ada8de423ae180e56f924601ecbfbcb523b0) |
