@@ -89,12 +89,13 @@
     },
     {
       "name": "Drain Check",
-      "status": "retired",
+      "status": "live",
       "about": "Free \"was my wallet drained?\" page: paste a wallet, transaction or Solscan link, see the biggest move, where the money went and the drain patterns found (lookalike dust, sweeper wallets, someone else paying the fees).",
-      "proof": "Fixed after a real case where an 83.9 SOL send was hidden behind dust spam. The trace now runs on my phone in Pulse Phone.",
+      "proof": "Fixed after a real case where an 83.9 SOL send was hidden behind dust spam. Back on Pulse Gateway since Dec 13 (the read_wallet tool); the full drain investigation runs on my phone in Pulse Phone.",
       "links": [
         {
-          "label": "private"
+          "label": "Drain Check",
+          "url": "https://solana.pulsegateway.dev/drain-check"
         }
       ]
     },
@@ -105,8 +106,8 @@
       "proof": "Verdict first, insider check after. Now the rug_check tool on Pulse Gateway, and in Pulse Phone on my phone.",
       "links": [
         {
-          "label": "site",
-          "url": "https://solana.pulsegateway.dev"
+          "label": "Rug Check",
+          "url": "https://solana.pulsegateway.dev/rug-check"
         }
       ]
     },

@@ -32,7 +32,7 @@ research project.
 > **Status, Dec 16: Pulse is back.** A Google Cloud billing problem switched everything off on Nov 27
 > ([what happened](https://github.com/Timothymycompc/dev-log/blob/master/updates/2026-11-28-pulse-offline.md)). The Solana tools
 > now run on my own server at **[solana.pulsegateway.dev](https://solana.pulsegateway.dev)** (11 tools, since Dec 10) and the Base tools at
-> **[base.pulsegateway.dev](https://base.pulsegateway.dev)** (14 tools, since Dec 15). The drain check runs on my phone; the rest stay retired.
+> **[base.pulsegateway.dev](https://base.pulsegateway.dev)** (14 tools, since Dec 15). Rug Check and Drain Check are back on the Solana site; the full drain investigation runs on my phone; the rest stay retired.
 
 ## Install Solana Pulse
 Check a Solana transaction before your agent signs it. Every tool gives **25 free calls a day**, then a small
