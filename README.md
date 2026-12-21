@@ -94,7 +94,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- recent:start -->
 | Date | Repo | Latest change |
 |---|---|---|
-| 2026-12-18 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [Merge pull request #18 from Timothymycompc/frameworks-quick-guide](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/9c84dc882a3d21e7d42e1d355ce34d75089b9eea) |
+| 2026-12-21 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [Merge pull request #19 from Timothymycompc/release-dec21-send-check](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/b626a1abaa7d9141734818907cf86fb2dc0c1fac) |
 | 2026-12-19 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Links: Drain Check is live again; Rug Check links to its own page](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/833a4f961fd76f7d96875c4106c38b769fe35c9b) |
 | 2026-12-16 | [pulse-safety-desk](https://github.com/Timothymycompc/pulse-safety-desk) | [README: point at the live Pulse Gateway; mark Google Cloud addresses retired](https://github.com/Timothymycompc/pulse-safety-desk/commit/7490f736c76d98a76aa11b63df78350e3f691176) |
 | 2026-12-16 | [cashout-check](https://github.com/Timothymycompc/cashout-check) | [README: point at the live Pulse Gateway; mark Google Cloud addresses retired](https://github.com/Timothymycompc/cashout-check/commit/4433ada8de423ae180e56f924601ecbfbcb523b0) |
