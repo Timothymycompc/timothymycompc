@@ -94,12 +94,12 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 <!-- recent:start -->
 | Date | Repo | Latest change |
 |---|---|---|
+| 2026-12-23 | [pocket-web](https://github.com/Timothymycompc/pocket-web) | [find_helpers: POST body not URL; cap third-party fields; mark results untrusted](https://github.com/Timothymycompc/pocket-web/commit/4fabfaa2296efc38e39f86b118242eb9c425afa8) |
 | 2026-12-21 | [solana-pulse-ai-agent-gateway](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway) | [Merge pull request #19 from Timothymycompc/release-dec21-send-check](https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/commit/b626a1abaa7d9141734818907cf86fb2dc0c1fac) |
 | 2026-12-19 | [Timothymycompc.github.io](https://github.com/Timothymycompc/Timothymycompc.github.io) | [Links: Drain Check is live again; Rug Check links to its own page](https://github.com/Timothymycompc/Timothymycompc.github.io/commit/833a4f961fd76f7d96875c4106c38b769fe35c9b) |
 | 2026-12-16 | [pulse-safety-desk](https://github.com/Timothymycompc/pulse-safety-desk) | [README: point at the live Pulse Gateway; mark Google Cloud addresses retired](https://github.com/Timothymycompc/pulse-safety-desk/commit/7490f736c76d98a76aa11b63df78350e3f691176) |
 | 2026-12-16 | [cashout-check](https://github.com/Timothymycompc/cashout-check) | [README: point at the live Pulse Gateway; mark Google Cloud addresses retired](https://github.com/Timothymycompc/cashout-check/commit/4433ada8de423ae180e56f924601ecbfbcb523b0) |
 | 2026-12-16 | [base-pulse](https://github.com/Timothymycompc/base-pulse) | [README: point at the live Pulse Gateway; mark Google Cloud addresses retired](https://github.com/Timothymycompc/base-pulse/commit/7522c18b22c828d45e490009af6d2f1a320c380c) |
-| 2026-12-14 | [dev-log](https://github.com/Timothymycompc/dev-log) | [Pictures of the Pulse tools for the dev.to guide](https://github.com/Timothymycompc/dev-log/commit/5ffc96570d70c7ce36b8b9ed98033f703046ab3d) |
 
 <sub>Updated automatically from my public repos' commits.</sub>
 <!-- recent:end -->
