@@ -3,7 +3,7 @@
 <p align="center">
 
 <!-- badges:start -->
-![Fixes merged](https://img.shields.io/badge/upstream_fixes_from_my_reports-16_projects-10b981?style=flat-square&labelColor=0a0f19)
+![Fixes merged](https://img.shields.io/badge/upstream_fixes_from_my_reports-17_projects-10b981?style=flat-square&labelColor=0a0f19)
 ![Merged PRs](https://img.shields.io/badge/merged_PRs-6-10b981?style=flat-square&labelColor=0a0f19)
 ![Issues filed](https://img.shields.io/badge/issues_filed-130-f59e0b?style=flat-square&labelColor=0a0f19)
 ![Pull Shark x2](https://img.shields.io/badge/GitHub_achievement-Pull_Shark_x2-dfc58a?style=flat-square&labelColor=0a0f19&logo=github&logoColor=dfc58a)
@@ -117,7 +117,7 @@ check_before_sign(tx)  # raises unless Pulse says the transaction is OK
 | 2026-11-17 | [Riftn/riftn-mobile#3212](https://github.com/Riftn/riftn-mobile/issues/3212) | dex-solana-trade: check the Jupiter transaction before sign() signs it | fixed |
 | 2026-11-17 | [ParanormalRave/daxthebot#5](https://github.com/ParanormalRave/daxthebot/issues/5) | jupiter executeSwap: check the Jupiter transaction before executeSwap() signs it | open |
 
-<sub>Updated automatically from GitHub: 130 issues filed, 16 projects fixed a bug I reported, 6 merged PRs.</sub>
+<sub>Updated automatically from GitHub: 130 issues filed, 17 projects fixed a bug I reported, 6 merged PRs.</sub>
 <!-- latest:end -->
 
 ## What the first three months taught me
